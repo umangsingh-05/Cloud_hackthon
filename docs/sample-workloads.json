@@ -1,0 +1,50 @@
+[
+  {
+    "name": "ABES College ERP Portal",
+    "applicationType": "College ERP",
+    "users": 800,
+    "hourlyTraffic": [15, 10, 8, 8, 12, 20, 40, 75, 130, 165, 180, 170, 140, 155, 160, 145, 115, 85, 65, 55, 45, 35, 25, 18],
+    "storageGb": 500,
+    "dataTransferOutGb": 300,
+    "needsOsControl": false,
+    "keepDataOnCampus": true,
+    "iaasTier": "medium",
+    "expectedRecommendation": "IaaS + Private"
+  },
+  {
+    "name": "CampusBite Food Delivery",
+    "applicationType": "Food Delivery",
+    "users": 5000,
+    "hourlyTraffic": [30, 18, 12, 10, 12, 18, 35, 55, 70, 85, 120, 210, 285, 240, 110, 80, 95, 150, 260, 320, 295, 190, 95, 48],
+    "storageGb": 400,
+    "dataTransferOutGb": 900,
+    "needsOsControl": false,
+    "keepDataOnCampus": false,
+    "iaasTier": "medium",
+    "expectedRecommendation": "PaaS + Public"
+  },
+  {
+    "name": "CraftKart E-commerce",
+    "applicationType": "E-commerce",
+    "users": 12000,
+    "hourlyTraffic": [55, 40, 30, 25, 30, 45, 75, 110, 145, 175, 195, 220, 235, 210, 200, 215, 260, 340, 440, 520, 495, 360, 190, 95],
+    "storageGb": 1200,
+    "dataTransferOutGb": 2500,
+    "needsOsControl": true,
+    "keepDataOnCampus": false,
+    "iaasTier": "large",
+    "expectedRecommendation": "IaaS + Hybrid"
+  },
+  {
+    "name": "StreamNova Video Platform",
+    "applicationType": "Video Streaming",
+    "users": 20000,
+    "hourlyTraffic": [140, 85, 50, 35, 30, 45, 80, 130, 180, 210, 240, 270, 310, 290, 300, 340, 420, 550, 690, 780, 740, 590, 370, 210],
+    "storageGb": 4000,
+    "dataTransferOutGb": 6000,
+    "needsOsControl": true,
+    "keepDataOnCampus": false,
+    "iaasTier": "large",
+    "expectedRecommendation": "IaaS + Hybrid"
+  }
+]
