@@ -11,6 +11,7 @@ import {
   FolderKanban,
   GitCompareArrows,
   LayoutDashboard,
+  LogOut,
   Menu,
   Save,
   SlidersHorizontal,
@@ -36,7 +37,21 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [saveOpen, setSaveOpen] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
   const { workload, estimate } = useWorkload();
+
+  if (pathname === '/login') {
+    return <>{children}</>;
+  }
+
+  const handleLogout = async () => {
+    setLoggingOut(true);
+    try {
+      await fetch('/api/auth/logout', { method: 'POST' });
+    } finally {
+      window.location.assign('/login');
+    }
+  };
 
   const isActive = (href: string) => {
     if (href === '/') return pathname === '/';
@@ -209,6 +224,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             >
               <Save className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Save Scenario</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleLogout}
+              disabled={loggingOut}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-xs transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700 disabled:cursor-not-allowed disabled:opacity-60"
+              aria-label="Log out"
+            >
+              <LogOut className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">
+                {loggingOut ? 'Logging out...' : 'Logout'}
+              </span>
             </button>
           </div>
         </header>
